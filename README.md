@@ -20,7 +20,11 @@ This project benchmarks [Timestral](https://github.com/mistralai/timestral), Mis
 - **HAR remains significantly better** than every Timestral variant (Diebold-Mariano, pooled: p = 0.008 zero-shot, p = 0.020 fine-tuned).
 - **Fine-tuning did not help** (vs zero-shot: p = 0.67). It overfits after ~250 steps and only **shifts the level** of the forecasts; it does not improve how well they track volatility. HAR's edge is tracking, not level.
 
-![SPY forecasts vs realized](docs/figures/spy_forecasts_test.png)
+### Interactive results
+
+Scrub through the 238 SPY test dates and see, at each one, what every model saw and what it predicted for the next 30 days: **[open the interactive page](https://machagotjuice.github.io/timestral-vol/)**.
+
+[![Interactive results page](docs/figures/interactive_preview.png)](https://machagotjuice.github.io/timestral-vol/)
 
 ## Motivation
 
@@ -123,6 +127,7 @@ notebooks/
   01_data_and_baselines.ipynb  # data, target, GARCH and HAR
   02_zero_shot.ipynb           # Timestral zero-shot
   03_finetuning.ipynb          # fine-tuning and diagnosis
+docs/                  # interactive results page (GitHub Pages) and README figures
 notes/                 # detailed findings for notebooks 02 and 03
 tests/                 # unit tests (no-lookahead checks, metrics, fine-tuning)
 ```
